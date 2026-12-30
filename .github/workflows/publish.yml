@@ -17,10 +17,11 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools
       - name: Build the app list
         run: |
           python3 - <<'PY'
-          import io, json, os, time, zipfile, hashlib, urllib.request
+          import io, json, os, subprocess, time, zipfile, hashlib, urllib.request
 
           packages = []
           os.makedirs("site/zips", exist_ok=True)
@@ -28,15 +29,21 @@ jobs:
               name = game["id"]
               print("Adding", name)
               data = urllib.request.urlopen(game["download"]).read()
-              if game.get("unzip"):  # take one file out of a release zip
-                  data = zipfile.ZipFile(io.BytesIO(data)).read(game["unzip"])
+              if game.get("unrar"):  # take one file out of a release .rar
+                  open("release.rar", "wb").write(data)
+                  data = subprocess.check_output(["bsdtar", "-xOf", "release.rar", game["unrar"]])
               path = game.get("install_to", f"wiiu/apps/{name}/{name}.wuhb")
+              files = {path: data}
+              if game.get("extract"):  # the zip is laid out for the SD card root
+                  src = zipfile.ZipFile(io.BytesIO(data))
+                  files = {n: src.read(n) for n in src.namelist() if not n.endswith("/")}
               keys = ["title", "author", "category", "version", "description", "details"]
               info = {k: game[k] for k in keys}
               zip_path = f"site/zips/{name}.zip"
               with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-                  z.writestr(path, data)
-                  z.writestr("manifest.install", f"U: {path}\n")
+                  for file_path, content in files.items():
+                      z.writestr(file_path, content)
+                  z.writestr("manifest.install", "".join(f"U: {f}\n" for f in files))
                   z.writestr("info.json", json.dumps(info))
               os.makedirs(f"site/packages/{name}", exist_ok=True)
               if game.get("icon"):
@@ -48,7 +55,7 @@ jobs:
                   url=game["download"], license="n/a", changelog="n/a",
                   updated=time.strftime("%d/%m/%Y"),
                   filesize=os.path.getsize(zip_path) // 1024,
-                  extracted=len(data) // 1024,
+                  extracted=sum(map(len, files.values())) // 1024,
                   md5=hashlib.md5(open(zip_path, "rb").read()).hexdigest()))
           json.dump({"packages": packages}, open("site/repo.json", "w"), indent=2)
           PY
