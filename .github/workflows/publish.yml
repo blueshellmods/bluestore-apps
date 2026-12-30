@@ -28,7 +28,7 @@ jobs:
               name = game["id"]
               print("Adding", name)
               data = urllib.request.urlopen(game["download"]).read()
-              path = f"wiiu/apps/{name}/{name}.wuhb"
+              path = game.get("install_to", f"wiiu/apps/{name}/{name}.wuhb")
               keys = ["title", "author", "category", "version", "description", "details"]
               info = {k: game[k] for k in keys}
               zip_path = f"site/zips/{name}.zip"
