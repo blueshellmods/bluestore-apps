@@ -1,0 +1,53 @@
+name: Publish BlueStore apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the app list
+        run: |
+          python3 - <<'PY'
+          import json, os, time, zipfile, hashlib, urllib.request
+
+          packages = []
+          os.makedirs("site/zips", exist_ok=True)
+          for game in json.load(open("games.json")):
+              name = game["id"]
+              print("Adding", name)
+              data = urllib.request.urlopen(game["download"]).read()
+              path = game.get("install_to", f"wiiu/apps/{name}/{name}.wuhb")
+              keys = ["title", "author", "category", "version", "description", "details"]
+              info = {k: game[k] for k in keys}
+              zip_path = f"site/zips/{name}.zip"
+              with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+                  z.writestr(path, data)
+                  z.writestr("manifest.install", f"U: {path}\n")
+                  z.writestr("info.json", json.dumps(info))
+              os.makedirs(f"site/packages/{name}", exist_ok=True)
+              if game.get("icon"):
+                  urllib.request.urlretrieve(game["icon"], f"site/packages/{name}/icon.png")
+              packages.append(dict(info, name=name, binary="none", screens=0,
+                  url=game["download"], license="n/a", changelog="n/a",
+                  updated=time.strftime("%d/%m/%Y"),
+                  filesize=os.path.getsize(zip_path) // 1024,
+                  extracted=len(data) // 1024,
+                  md5=hashlib.md5(open(zip_path, "rb").read()).hexdigest()))
+          json.dump({"packages": packages}, open("site/repo.json", "w"), indent=2)
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
