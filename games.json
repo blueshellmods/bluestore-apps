@@ -4,10 +4,10 @@
     "title": "Pac-Man Duels",
     "author": "blueshellmods",
     "category": "game",
-    "version": "1.0.0",
+    "version": "0.2.2",
     "description": "Multiplayer Pac-Man for Wii U",
     "details": "A fan-made Wii U game with cosmetics, custom maps and online play.",
-    "download": "https://github.com/blueshellmods/Pac-Man-Duels/releases/download/v1.0.0/PacManDuels.wuhb",
+    "download": "https://github.com/blueshellmods/Pac-Man-Duels/releases/download/v0.2.2/PacManVsTest.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pacmanduelsicon.png",
     "install_to": "wiiu/apps/PacManDuels/PacManDuels.wuhb"
   },
