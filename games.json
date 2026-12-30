@@ -10,7 +10,7 @@
     "download": "https://github.com/blueshellmods/Pac-Man-Duels/releases/download/v1.0.0/PacManDuels.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pacmanduelsicon.png",
     "install_to": "wiiu/apps/PacManDuels/PacManDuels.wuhb"
-  }
+  },
   {
     "id": "pro2vwii",
     "title": "Pro2vWii",
