@@ -20,7 +20,7 @@ jobs:
       - name: Build the app list
         run: |
           python3 - <<'PY'
-          import json, os, time, zipfile, hashlib, urllib.request
+          import io, json, os, time, zipfile, hashlib, urllib.request
 
           packages = []
           os.makedirs("site/zips", exist_ok=True)
@@ -28,6 +28,8 @@ jobs:
               name = game["id"]
               print("Adding", name)
               data = urllib.request.urlopen(game["download"]).read()
+              if game.get("unzip"):  # take one file out of a release zip
+                  data = zipfile.ZipFile(io.BytesIO(data)).read(game["unzip"])
               path = game.get("install_to", f"wiiu/apps/{name}/{name}.wuhb")
               keys = ["title", "author", "category", "version", "description", "details"]
               info = {k: game[k] for k in keys}
@@ -38,7 +40,10 @@ jobs:
                   z.writestr("info.json", json.dumps(info))
               os.makedirs(f"site/packages/{name}", exist_ok=True)
               if game.get("icon"):
-                  urllib.request.urlretrieve(game["icon"], f"site/packages/{name}/icon.png")
+                  try:
+                      urllib.request.urlretrieve(game["icon"], f"site/packages/{name}/icon.png")
+                  except urllib.error.URLError:
+                      print("No icon yet for", name)
               packages.append(dict(info, name=name, binary="none", screens=0,
                   url=game["download"], license="n/a", changelog="n/a",
                   updated=time.strftime("%d/%m/%Y"),
