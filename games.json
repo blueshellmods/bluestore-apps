@@ -8,6 +8,6 @@
     "description": "Multiplayer Pac-Man for Wii U",
     "details": "A fan-made Wii U game with cosmetics, custom maps and online play.",
     "download": "https://github.com/blueshellmods/Pac-Man-Duels/releases/download/v0.2.2/PacManVsTest.wuhb",
-    "icon": ""
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pacmanduelsicon.png"
   }
 ]
