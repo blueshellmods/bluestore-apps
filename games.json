@@ -22,5 +22,66 @@
     "download": "https://github.com/siahisaforker/Pro2vWii/releases/download/v0.8.6/pro2vwii.wps",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pro2vwii.png",
     "install_to": "wiiu/environments/aroma/plugins/pro2vwii.wps"
+  },
+  {
+    "id": "utools",
+    "title": "UTools",
+    "author": "JKDORAxx1",
+    "category": "tool",
+    "version": "36",
+    "description": "Wii U tools with save editing",
+    "details": "UTools is a game manager for the Wii U running Aroma. Use it to install and uninstall games, change their icons, back up saves, browse files and test controllers, disks and Internet.",
+    "download": "https://github.com/JKDORAxx1/UTools/releases/download/ver36/UTools.v36.rar",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/utools.png",
+    "install_to": "wiiu/apps/UTools/UTools.wuhb",
+    "unrar": "wiiu/apps/UTools/UTools.wuhb"
+  },
+  {
+    "id": "uflow",
+    "title": "uFlow Setup",
+    "author": "haimbilia",
+    "category": "tool",
+    "version": "2026.12.13",
+    "description": "Installer for the uFlow game launcher",
+    "details": "Open uFlow Setup from the Wii U Menu to install or update uFlow, then restart the console.",
+    "download": "https://github.com/haimbilia/uFlow/releases/download/2026.12.13/uFlow.wuhb",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/uflow.png",
+    "install_to": "wiiu/apps/uFlow/uFlow.wuhb"
+  },
+  {
+    "id": "our64",
+    "title": "Our64",
+    "author": "Ch0nbo",
+    "category": "emu",
+    "version": "1.4.0",
+    "description": "Nintendo 64 emulator",
+    "details": "Put your own game files in wiiu/our64/roms.",
+    "download": "https://github.com/Ch0nbo/Our64/releases/download/v1.4.0/Our64-1.4.0.zip",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/our64.png",
+    "extract": true
+  },
+  {
+    "id": "nulldc",
+    "title": "nullDC",
+    "author": "nulldc4wiiu",
+    "category": "emu",
+    "version": "0.805-U2.5",
+    "description": "Dreamcast emulator",
+    "details": "A Wii U port of nullDC4Wii. Bring your own game files.",
+    "download": "https://github.com/nulldc4wiiu/nulldc_wiiu/releases/download/v0.805-U2.5/nulldc.wuhb",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/nulldc.png",
+    "install_to": "wiiu/apps/nulldc/nulldc.wuhb"
+  },
+  {
+    "id": "wiiustation",
+    "title": "WiiUStation",
+    "author": "cassiojsl",
+    "category": "emu",
+    "version": "1.0.9",
+    "description": "PlayStation 1 emulator",
+    "details": "WiiUStation is a standalone PlayStation 1 emulator designed for the Nintendo Wii U's Aroma environment (.wuhb). Built on the PCSX-ReARMed core via the libretro API, it operates independently without requiring RetroArch. WiiUStation features a fully native interface, supporting custom menus, video display, controller inputs, game cover art, save file management, cheats, RetroAchievements, USB storage, and more",
+    "download": "https://github.com/cassiojsl/WiiUStation/releases/download/v1.0.9/WiiUStation.wuhb",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiiustation.png",
+    "install_to": "wiiu/apps/WiiUStation/WiiUStation.wuhb"
   }
 ]
