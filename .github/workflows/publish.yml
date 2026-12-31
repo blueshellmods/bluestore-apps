@@ -59,6 +59,7 @@ jobs:
                   md5=hashlib.md5(open(zip_path, "rb").read()).hexdigest()))
           json.dump({"packages": packages}, open("site/repo.json", "w"), indent=2)
           PY
+      - run: cp index.html site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
