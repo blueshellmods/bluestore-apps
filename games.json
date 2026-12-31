@@ -165,7 +165,8 @@
     "description": "Quickly switch between your nine most recently used Wii U titles.",
     "details": "A native Aroma plugin that keeps a history of recently used titles. Requires the Aroma environment.",
     "download": "https://github.com/BatMANe-Super64/Recent-Apps/releases/latest/download/RecentAppMenu.wps",
-    "install_to": "wiiu/environments/aroma/plugins/RecentAppMenu.wps"
+    "install_to": "wiiu/environments/aroma/plugins/RecentAppMenu.wps",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/recentapps.png"
   },
   {
     "id": "wiiredx",
@@ -187,7 +188,8 @@
     "description": "All-in-one media center for Wii U.",
     "details": "Plays local video, music and photos, and supports YouTube, Twitch, Jellyfin, Plex/DLNA, SMB shares, internet radio and podcasts. Aroma package; extract the archive to the SD card root. Tiramisu package is separate and less tested.",
     "download": "https://github.com/Roastedd/CoffeeFlix/releases/download/v2.6.1/coffeeflix.zip",
-    "extract": true
+    "extract": true,
+    "icon": "https://raw.githubusercontent.com/Roastedd/CoffeeFlix/main/branding/store_icon.png"
   },
   {
     "id": "operau",
@@ -209,7 +211,8 @@
     "description": "Experimental Sega Saturn emulator for Wii U.",
     "details": "Native Aroma Sega Saturn emulator. Requires users to provide their own Saturn BIOS and game images. Compatibility and performance vary by game; consult the project's known-issues notes.",
     "download": "https://github.com/Rrhapsod/mercurygx2/releases/download/v0.6.0/MercuryGX2.wuhb",
-    "install_to": "wiiu/apps/MercuryGX2/MercuryGX2.wuhb"
+    "install_to": "wiiu/apps/MercuryGX2/MercuryGX2.wuhb",
+    "icon": "https://raw.githubusercontent.com/Rrhapsod/mercurygx2/main/assets/icon.png"
   },
   {
     "id": "wsup",
@@ -220,7 +223,8 @@
     "description": "Native Pokémon save manager for Wii U.",
     "details": "Aroma save manager powered by PKSM-Core. Version 0.2-alpha adds PC Box and Party storage, trade evolutions and sandbox tools. Requires existing Pokémon game save files. Extract the wiiu folder from the archive to the SD card root. Alpha software; back up saves before use.",
     "download": "https://github.com/AtomicRacer08/WSUP/releases/download/v0.2-alpha/WSUP-v0.2-alpha.zip",
-    "extract": true
+    "extract": true,
+    "icon": "https://raw.githubusercontent.com/AtomicRacer08/WSUP/main/wsup/assets/icon.png"
   },
   {
     "id": "chiaki-ng-wiiu",
@@ -231,7 +235,8 @@
     "description": "PS4 and PS5 Remote Play client for Wii U.",
     "details": "Streams video and audio from a PlayStation to the Wii U TV and GamePad. Supports console registration, multiple registered consoles and selectable stream quality. Requires a compatible PlayStation console and network connection. Experimental community port; check known issues before installing.",
     "download": "https://github.com/MysticFlipFlop/chiaki-ng-wii-u/releases/download/gui-118-compatility-fixes/chiaki-wiiu.wuhb",
-    "install_to": "wiiu/apps/chiaki/chiaki-wiiu.wuhb"
+    "install_to": "wiiu/apps/chiaki/chiaki-wiiu.wuhb",
+    "icon": "https://raw.githubusercontent.com/MysticFlipFlop/chiaki-ng-wii-u/main/assets%20wii%20u/ppic.jpeg"
   },
   {
     "id": "tucuxi",
@@ -242,7 +247,8 @@
     "description": "Experimental Wii compatibility layer that runs in Wii U mode.",
     "details": "Tucuxi runs Wii software inside a Wii U application without switching to vWii. It currently runs Wii homebrew and a small number of commercial titles, but performance and compatibility are experimental and many titles run slower than on original Wii hardware. Requires Aroma. Extract the release archive to the root of the SD card. This is a preview release; check the compatibility notes before use.",
     "download": "https://github.com/tucuxi-emu/tucuxi/releases/download/v0.6.0/tucuxi-0.6.0.zip",
-    "extract": true
+    "extract": true,
+    "icon": "https://raw.githubusercontent.com/tucuxi-emu/tucuxi/main/docs/images/tucuxi-icon.png"
   },
   {
     "id": "justgetmiionline",
