@@ -184,7 +184,7 @@
     "id": "coffeeflix",
     "title": "CoffeeFlix",
     "author": "Roastedd",
-    "category": "tool",
+    "category": "media",
     "version": "2.6.1",
     "description": "All-in-one media center for Wii U.",
     "details": "Plays local video, music and photos, and supports YouTube, Twitch, Jellyfin, Plex/DLNA, SMB shares, internet radio and podcasts. Aroma package; extract the archive to the SD card root. Tiramisu package is separate and less tested.",
