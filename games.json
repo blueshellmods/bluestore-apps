@@ -166,7 +166,7 @@
     "details": "A native Aroma plugin that keeps a history of recently used titles. Requires the Aroma environment.",
     "download": "https://github.com/BatMANe-Super64/Recent-Apps/releases/latest/download/RecentAppMenu.wps",
     "install_to": "wiiu/environments/aroma/plugins/RecentAppMenu.wps",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/recent-app-menu.png"
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/recent-app.png"
   },
   {
     "id": "wiiredx",
