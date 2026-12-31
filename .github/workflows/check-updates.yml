@@ -1,0 +1,38 @@
+name: Check for app updates
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_updates.py
+      - name: Save and publish changes
+        run: |
+          if ! git diff --quiet games.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Auto update apps" games.json
+            git push
+            gh workflow run publish.yml
+          fi
+      - name: Notify
+        run: |
+          if [ -s report.md ]; then
+            # don't open the same notice twice
+            title="App updates $(sha1sum report.md | cut -c1-8)"
+            if ! gh issue list --state all --limit 100 --json title --jq '.[].title' | grep -qxF "$title"; then
+              gh issue create --title "$title" --body-file report.md
+            fi
+          fi
