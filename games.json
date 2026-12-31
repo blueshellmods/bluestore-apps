@@ -93,7 +93,7 @@
     "description": "A port of modern PPSSPP, the PSP emulator, to the Wii U as a native Aroma app.",
     "details": "A port of modern PPSSPP to Wii U, with a GX2 graphics backend and PowerPC JIT. Requires users to supply their own game files.",
     "download": "https://github.com/vbarros22/ppsspp/releases/download/wiiu-wip5/PPSSPP-WiiU-WIP5.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/ppsspp.png",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/PPSSPP.png",
     "extract": true
   },
   {
