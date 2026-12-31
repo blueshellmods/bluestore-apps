@@ -17,7 +17,7 @@
     "author": "siahisaforker",
     "category": "advanced",
     "version": "0.8.7",
-    "description": "Use any Bloopair controller in any vWii game.",
+    "description": "Use any Bloopair controller in any game on the vWii.",
     "details": "Pro2vWii is an Aroma WUPS plugin that allows you to use any Bloopair compatible controller in the Wii U's Wii mode (except for the DS3).",
     "download": "https://github.com/siahisaforker/Pro2vWii/releases/download/v0.8.7/pro2vwii.wps",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pro2vwii.png",
@@ -29,7 +29,7 @@
     "author": "JKDORAxx1",
     "category": "tool",
     "version": "36",
-    "description": "Wii U tools with save editing",
+    "description": "Wii U tools with save editing and game icon editing.",
     "details": "UTools is a game manager for the Wii U running Aroma. Use it to install and uninstall games, change their icons, back up saves, browse files and test controllers, disks and Internet.",
     "download": "https://github.com/JKDORAxx1/UTools/releases/download/ver36/UTools.v36.rar",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/utools.png",
@@ -55,7 +55,7 @@
     "category": "emu",
     "version": "1.4.0",
     "description": "Nintendo 64 emulator",
-    "details": "Put your own game files in wiiu/our64/roms.",
+    "details": "A Nintendo 64 emulator for the Wii U, running natively under Aroma. Put your own game files in wiiu/our64/roms.",
     "download": "https://github.com/Ch0nbo/Our64/releases/download/v1.4.0/Our64-1.4.0.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/our64.png",
     "extract": true
@@ -67,7 +67,7 @@
     "category": "emu",
     "version": "0.805-U2.5",
     "description": "Dreamcast emulator",
-    "details": "A Wii U port of nullDC4Wii. Bring your own game files.",
+    "details": "nullDC (Wii U): a native Wii U port of the nullDC4Wii Dreamcast emulator. Copy your Dreamcast BIOS files (dc_boot.bin and dc_flash.bin) into the data/ folder. Place your games (.gdi, .cue + .bin, .chd, .cdi, .mds, or .elf) inside sd:/wiiu/nulldc/ (at most one subfolder deep).",
     "download": "https://github.com/nulldc4wiiu/nulldc_wiiu/releases/download/v0.805-U2.5/nulldc.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/nulldc.png",
     "install_to": "wiiu/apps/nulldc/nulldc.wuhb"
@@ -83,5 +83,17 @@
     "download": "https://github.com/cassiojsl/WiiUStation/releases/download/v1.0.9/WiiUStation.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiiustation.png",
     "install_to": "wiiu/apps/WiiUStation/WiiUStation.wuhb"
+  },
+  {
+    "id": "PPSSPP",
+    "title": "PPSSPP",
+    "author": "vbarros22",
+    "category": "emu",
+    "version": "wiiu-wip5",
+    "description": "A port of modern PPSSPP, the PSP emulator, to the Wii U as a native Aroma app.",
+    "details": "A port of modern PPSSPP, the PSP emulator, to the Wii U as a native Aroma app (.wuhb). This isn't the old 2020 Wii U port. It's built on current PPSSPP, with a GX2 graphics backend written from scratch, an IR-based PowerPC JIT, and many big-endian fixes. The Wii U's CPU is big-endian and the PSP is little-endian.",
+    "download": "https://github.com/vbarros22/ppsspp/releases/download/wiiu-wip5/PPSSPP-WiiU-WIP5.zip",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/ppsspp.png",
+    "extract": true
   }
 ]
