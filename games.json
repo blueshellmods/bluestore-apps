@@ -129,7 +129,7 @@
     "description": "Brings Wii Street U back (USA)",
     "details": "Requires Wii Street U v144 (USA), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-USA.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu-usa.png",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
   },
   {
@@ -141,7 +141,7 @@
     "description": "Brings Wii Street U back (EUR)",
     "details": "Requires Wii Street U v144 (EUR), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-EUR.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu-eur.png",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
   },
   {
@@ -153,7 +153,7 @@
     "description": "Brings Wii Street U back (JPN)",
     "details": "Requires Wii Street U v144 (JPN), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-JPN.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu-jpn.png",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
   },
   {
@@ -229,8 +229,8 @@
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wsup.png"
   },
   {
-    "id": "chiaki-ng-wiiu",
-    "title": "Chiaki-ng Wii U",
+    "id": "chiaki-ng",
+    "title": "Chiaki-ng",
     "author": "MysticFlipFlop",
     "category": "tool",
     "version": "gui-118",
@@ -238,7 +238,7 @@
     "details": "Streams video and audio from a PlayStation to the Wii U TV and GamePad. Supports console registration, multiple registered consoles and selectable stream quality. Requires a compatible PlayStation console and network connection. Experimental community port; check known issues before installing.",
     "download": "https://github.com/MysticFlipFlop/chiaki-ng-wii-u/releases/download/gui-118-compatility-fixes/chiaki-wiiu.wuhb",
     "install_to": "wiiu/apps/chiaki/chiaki-wiiu.wuhb",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/chiaki-ng-wiiu.png"
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/chiaki-ng.png"
   },
   {
     "id": "tucuxi",
