@@ -95,5 +95,65 @@
     "download": "https://github.com/vbarros22/ppsspp/releases/download/wiiu-wip5/PPSSPP-WiiU-WIP5.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/ppsspp.png",
     "extract": true
+  },
+  {
+    "id": "sonicmania",
+    "title": "Sonic Mania",
+    "author": "vbarros22",
+    "category": "game",
+    "version": "1.3",
+    "description": "Native Sonic Mania port with GamePad screen",
+    "details": "Needs your own copy of Sonic Mania for the game data; it is not included.",
+    "download": "https://github.com/vbarros22/Sonic-Mania-Decompilation-Wii-U/releases/download/wiiu-v1.3/SonicMania.wuhb",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/sonicmania.png",
+    "install_to": "wiiu/apps/SonicMania/SonicMania.wuhb"
+  },
+  {
+    "id": "unboundhq",
+    "title": "Unbound HQ",
+    "author": "tonytrawl",
+    "category": "tool",
+    "version": "1.5-r72",
+    "description": "Black Ops II and Ghosts Unbound manager",
+    "details": "Updates Unbound and installs mods and maps. Needs your own game with the official update.",
+    "download": "https://github.com/tonytrawl/bo2-unbound/releases/download/hq-v1.5-r72/Unbound-HQ.wuhb",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/unboundhq.png",
+    "install_to": "wiiu/apps/Unbound-HQ/Unbound-HQ.wuhb"
+  },
+  {
+    "id": "wiistreetu-usa",
+    "title": "Wii Street U Revival (USA)",
+    "author": "Clone-34242342",
+    "category": "game",
+    "version": "0.4.21",
+    "description": "Brings Wii Street U back (USA)",
+    "details": "Needs Wii Street U v144 (USA), Aroma and SDCafiine. Large download.",
+    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-USA.zip",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
+    "extract": true
+  },
+  {
+    "id": "wiistreetu-eur",
+    "title": "Wii Street U Revival (EUR)",
+    "author": "Clone-34242342",
+    "category": "game",
+    "version": "0.4.21",
+    "description": "Brings Wii Street U back (EUR)",
+    "details": "Needs Wii Street U v144 (EUR), Aroma and SDCafiine. Large download.",
+    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-EUR.zip",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
+    "extract": true
+  },
+  {
+    "id": "wiistreetu-jpn",
+    "title": "Wii Street U Revival (JPN)",
+    "author": "Clone-34242342",
+    "category": "game",
+    "version": "0.4.21",
+    "description": "Brings Wii Street U back (JPN)",
+    "details": "Needs Wii Street U v144 (JPN), Aroma and SDCafiine. Large download.",
+    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-JPN.zip",
+    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
+    "extract": true
   }
 ]
