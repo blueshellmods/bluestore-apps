@@ -16,10 +16,10 @@
     "title": "Pro2vWii",
     "author": "siahisaforker",
     "category": "advanced",
-    "version": "0.8.6",
+    "version": "0.8.7",
     "description": "Use any Bloopair controller in any vWii game.",
     "details": "Pro2vWii is an Aroma WUPS plugin that allows you to use any Bloopair compatible controller in the Wii U's Wii mode (except for the DS3).",
-    "download": "https://github.com/siahisaforker/Pro2vWii/releases/download/v0.8.6/pro2vwii.wps",
+    "download": "https://github.com/siahisaforker/Pro2vWii/releases/download/v0.8.7/pro2vwii.wps",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/pro2vwii.png",
     "install_to": "wiiu/environments/aroma/plugins/pro2vwii.wps"
   },
