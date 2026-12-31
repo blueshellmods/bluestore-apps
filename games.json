@@ -67,7 +67,7 @@
     "category": "emu",
     "version": "0.805-U2.5",
     "description": "Dreamcast emulator",
-    "details": "nullDC (Wii U): a native Wii U port of the nullDC4Wii Dreamcast emulator. Copy your Dreamcast BIOS files (dc_boot.bin and dc_flash.bin) into the data/ folder. Place your games (.gdi, .cue + .bin, .chd, .cdi, .mds, or .elf) inside sd:/wiiu/nulldc/ (at most one subfolder deep).",
+    "details": "Native Wii U port of the nullDC4Wii Dreamcast emulator. Requires users to supply their own BIOS and game images.",
     "download": "https://github.com/nulldc4wiiu/nulldc_wiiu/releases/download/v0.805-U2.5/nulldc.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/nulldc.png",
     "install_to": "wiiu/apps/nulldc/nulldc.wuhb"
@@ -79,7 +79,7 @@
     "category": "emu",
     "version": "1.0.9",
     "description": "PlayStation 1 emulator",
-    "details": "WiiUStation is a standalone PlayStation 1 emulator designed for the Nintendo Wii U's Aroma environment (.wuhb). Built on the PCSX-ReARMed core via the libretro API, it operates independently without requiring RetroArch. WiiUStation features a fully native interface, supporting custom menus, video display, controller inputs, game cover art, save file management, cheats, RetroAchievements, USB storage, and more",
+    "details": "Standalone PlayStation 1 emulator for Wii U's Aroma environment. Requires users to supply their own game files.",
     "download": "https://github.com/cassiojsl/WiiUStation/releases/download/v1.0.9/WiiUStation.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiiustation.png",
     "install_to": "wiiu/apps/WiiUStation/WiiUStation.wuhb"
@@ -91,7 +91,7 @@
     "category": "emu",
     "version": "wiiu-wip5",
     "description": "A port of modern PPSSPP, the PSP emulator, to the Wii U as a native Aroma app.",
-    "details": "A port of modern PPSSPP, the PSP emulator, to the Wii U as a native Aroma app (.wuhb). This isn't the old 2020 Wii U port. It's built on current PPSSPP, with a GX2 graphics backend written from scratch, an IR-based PowerPC JIT, and many big-endian fixes. The Wii U's CPU is big-endian and the PSP is little-endian.",
+    "details": "A port of modern PPSSPP to Wii U, with a GX2 graphics backend and PowerPC JIT. Requires users to supply their own game files.",
     "download": "https://github.com/vbarros22/ppsspp/releases/download/wiiu-wip5/PPSSPP-WiiU-WIP5.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/ppsspp.png",
     "extract": true
@@ -103,7 +103,7 @@
     "category": "game",
     "version": "1.3",
     "description": "Native Sonic Mania port with GamePad screen",
-    "details": "Needs your own copy of Sonic Mania for the game data; it is not included.",
+    "details": "Requires your own copy of Sonic Mania for the game data; it is not included.",
     "download": "https://github.com/vbarros22/Sonic-Mania-Decompilation-Wii-U/releases/download/wiiu-v1.3/SonicMania.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/sonicmania.png",
     "install_to": "wiiu/apps/SonicMania/SonicMania.wuhb"
@@ -115,7 +115,7 @@
     "category": "tool",
     "version": "1.5-r72",
     "description": "Black Ops II and Ghosts Unbound manager",
-    "details": "Updates Unbound and installs mods and maps. Needs your own game with the official update.",
+    "details": "Updates Unbound and installs mods and maps. Requires your own game with its official update.",
     "download": "https://github.com/tonytrawl/bo2-unbound/releases/download/hq-v1.5-r72/Unbound-HQ.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/unboundhq.png",
     "install_to": "wiiu/apps/Unbound-HQ/Unbound-HQ.wuhb"
@@ -127,7 +127,7 @@
     "category": "game",
     "version": "0.4.21",
     "description": "Brings Wii Street U back (USA)",
-    "details": "Needs Wii Street U v144 (USA), Aroma and SDCafiine. Large download.",
+    "details": "Requires Wii Street U v144 (USA), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-USA.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
@@ -139,7 +139,7 @@
     "category": "game",
     "version": "0.4.21",
     "description": "Brings Wii Street U back (EUR)",
-    "details": "Needs Wii Street U v144 (EUR), Aroma and SDCafiine. Large download.",
+    "details": "Requires Wii Street U v144 (EUR), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-EUR.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
@@ -151,9 +151,108 @@
     "category": "game",
     "version": "0.4.21",
     "description": "Brings Wii Street U back (JPN)",
-    "details": "Needs Wii Street U v144 (JPN), Aroma and SDCafiine. Large download.",
+    "details": "Requires Wii Street U v144 (JPN), Aroma and SDCafiine. Large download.",
     "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-JPN.zip",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
     "extract": true
+  },
+  {
+    "id": "recent-app-menu",
+    "title": "Recent App Menu",
+    "author": "BatMANe-Super64",
+    "category": "advanced",
+    "version": "1.1.0",
+    "description": "Quickly switch between your nine most recently used Wii U titles.",
+    "details": "A native Aroma plugin that keeps a history of recently used titles. Requires the Aroma environment.",
+    "download": "https://github.com/BatMANe-Super64/Recent-Apps/releases/latest/download/RecentAppMenu.wps",
+    "install_to": "wiiu/environments/aroma/plugins/RecentAppMenu.wps"
+  },
+  {
+    "id": "wiiredx",
+    "title": "WiiredX",
+    "author": "ssnoots",
+    "category": "advanced",
+    "version": "0.7.1",
+    "description": "Use a compatible wired Xbox controller on Wii U over USB.",
+    "details": "An Aroma plugin for compatible wired Xbox controllers. Controller compatibility varies; consult the project's documentation.",
+    "download": "https://github.com/ssnoots/WiiredX/releases/latest/download/wiiredx.wps",
+    "install_to": "wiiu/environments/aroma/plugins/wiiredx.wps"
+  },
+  {
+    "id": "coffeeflix",
+    "title": "CoffeeFlix",
+    "author": "Roastedd",
+    "category": "tool",
+    "version": "2.6.1",
+    "description": "All-in-one media center for Wii U.",
+    "details": "Plays local video, music and photos, and supports YouTube, Twitch, Jellyfin, Plex/DLNA, SMB shares, internet radio and podcasts. Aroma package; extract the archive to the SD card root. Tiramisu package is separate and less tested.",
+    "download": "https://github.com/Roastedd/CoffeeFlix/releases/download/v2.6.1/coffeeflix.zip",
+    "extract": true
+  },
+  {
+    "id": "operau",
+    "title": "OperaU",
+    "author": "caofseg",
+    "category": "emu",
+    "version": "0.5.6",
+    "description": "Native 3DO emulator for Wii U.",
+    "details": "Aroma WUHB 3DO emulator with game library, cover support, controller configuration, save states and game-specific profiles. Requires users to provide their own game images.",
+    "download": "https://github.com/caofseg/OperaU/releases/latest/download/OperaU.wuhb",
+    "install_to": "wiiu/apps/OperaU/OperaU.wuhb"
+  },
+  {
+    "id": "mercurygx2",
+    "title": "MercuryGX2",
+    "author": "Rrhapsod",
+    "category": "emu",
+    "version": "0.6.0",
+    "description": "Experimental Sega Saturn emulator for Wii U.",
+    "details": "Native Aroma Sega Saturn emulator. Requires users to provide their own Saturn BIOS and game images. Compatibility and performance vary by game; consult the project's known-issues notes.",
+    "download": "https://github.com/Rrhapsod/mercurygx2/releases/download/v0.6.0/MercuryGX2.wuhb",
+    "install_to": "wiiu/apps/MercuryGX2/MercuryGX2.wuhb"
+  },
+  {
+    "id": "wsup",
+    "title": "WSUP",
+    "author": "AtomicRacer08",
+    "category": "tool",
+    "version": "0.2-alpha",
+    "description": "Native Pokémon save manager for Wii U.",
+    "details": "Aroma save manager powered by PKSM-Core. Version 0.2-alpha adds PC Box and Party storage, trade evolutions and sandbox tools. Requires existing Pokémon game save files. Extract the wiiu folder from the archive to the SD card root. Alpha software; back up saves before use.",
+    "download": "https://github.com/AtomicRacer08/WSUP/releases/download/v0.2-alpha/WSUP-v0.2-alpha.zip",
+    "extract": true
+  },
+  {
+    "id": "chiaki-ng-wiiu",
+    "title": "Chiaki-ng Wii U",
+    "author": "MysticFlipFlop",
+    "category": "tool",
+    "version": "gui-118",
+    "description": "PS4 and PS5 Remote Play client for Wii U.",
+    "details": "Streams video and audio from a PlayStation to the Wii U TV and GamePad. Supports console registration, multiple registered consoles and selectable stream quality. Requires a compatible PlayStation console and network connection. Experimental community port; check known issues before installing.",
+    "download": "https://github.com/MysticFlipFlop/chiaki-ng-wii-u/releases/download/gui-118-compatility-fixes/chiaki-wiiu.wuhb",
+    "install_to": "wiiu/apps/chiaki/chiaki-wiiu.wuhb"
+  },
+  {
+    "id": "tucuxi",
+    "title": "Tucuxi",
+    "author": "tucuxi-emu",
+    "category": "emu",
+    "version": "0.6.0",
+    "description": "Experimental Wii compatibility layer that runs in Wii U mode.",
+    "details": "Tucuxi runs Wii software inside a Wii U application without switching to vWii. It currently runs Wii homebrew and a small number of commercial titles, but performance and compatibility are experimental and many titles run slower than on original Wii hardware. Requires Aroma. Extract the release archive to the root of the SD card. This is a preview release; check the compatibility notes before use.",
+    "download": "https://github.com/tucuxi-emu/tucuxi/releases/download/v0.6.0/tucuxi-0.6.0.zip",
+    "extract": true
+  },
+  {
+    "id": "justgetmiionline",
+    "title": "JustGetMiiOnline",
+    "author": "handyandy87",
+    "category": "advanced",
+    "version": "1.0.6",
+    "description": "Aroma plugin for choosing compatible account, Miiverse and SpotPass services, with a Wii U YouTube patcher.",
+    "details": "Lets users select supported network and Miiverse services and includes options for restoring older Wii U YouTube app experiences. The v1.0.6 release is intended for users not running RosePatcher v2. Full network-switching features require Protarium's Inkay build; read the developer's installation instructions and compatibility notes before installing. Copy the WPS file into the Aroma plugins folder.",
+    "download": "https://github.com/handyandy87/JustGetMiiOnline/releases/download/v1.0.6/JustGetMiiOnline.wps",
+    "install_to": "wiiu/environments/aroma/plugins/JustGetMiiOnline.wps"
   }
 ]
