@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueStore</title>
+<style>
+:root{--bg:#101115;--panel:#1a1c23;--text:#fff;--dim:#8d96ad;--blue:#2f7df6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(#ffffff14 1.5px,transparent 1.5px) 0 0/22px 22px;color:var(--text);font:15px system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:200px;background:var(--panel);padding:20px 12px;flex-shrink:0}
+h1{margin:0 8px 20px;color:var(--blue);font-size:24px}
+button,input,.get{font:inherit;color:inherit;border:0;border-radius:10px;background:var(--panel);padding:10px 14px}
+nav button{display:block;width:100%;text-align:left;cursor:pointer;text-transform:capitalize}
+button.on,.get{background:var(--blue)}
+main{flex:1;padding:20px;min-width:0}
+input{width:100%;margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{display:block;text-align:left;cursor:pointer;padding:12px;border:2px solid transparent}
+.card:hover,.card:focus-visible{border-color:var(--blue)}
+img{width:100%;aspect-ratio:256/150;object-fit:contain;border-radius:8px}
+.card b{display:block;margin-top:8px}small{color:var(--dim)}
+dialog{background:var(--panel);color:var(--text);border:2px solid var(--blue);border-radius:14px;width:min(520px,92vw)}
+dialog::backdrop{background:#000b}
+.get{display:inline-block;text-decoration:none;margin-right:8px}
+dialog button{background:#2b2e38;cursor:pointer}
+@media(max-width:640px){body{display:block}nav{width:auto;display:flex;gap:6px;overflow-x:auto;padding:10px}nav button{width:auto}h1{margin:6px 8px;font-size:20px}}
+</style></head><body>
+<nav id="nav"><h1>BlueStore</h1></nav>
+<main><input id="q" type="search" placeholder="Search apps" aria-label="Search apps"><div id="grid">Loading…</div></main>
+<dialog id="box"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const names={all:'All apps',game:'Games',emu:'Emulators',tool:'Tools',advanced:'Advanced',media:'Media'};
+let apps=[],cat='all';
+function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;return Object.assign(e,props)}
+function icon(a){return el('img','',{src:`packages/${a.name}/icon.png`,alt:'',loading:'lazy'})}
+const size=a=>(a.filesize/1024).toFixed(1)+' MB';
+function open(a){
+  const close=el('button','Close',{onclick:()=>$('box').close()});
+  $('box').replaceChildren(icon(a),el('h2',a.title),el('small',`${a.author} · v${a.version} · ${size(a)}`),
+    el('p',a.details||a.description),
+    el('a','Download SD card zip',{className:'get',href:`zips/${a.name}.zip`}),close,
+    el('p','Unzip onto the root of your SD card.'));
+  $('box').showModal();
+}
+function draw(){
+  const q=$('q').value.toLowerCase();
+  const list=apps.filter(a=>(cat==='all'||a.category===cat)&&(a.title+a.author+a.description).toLowerCase().includes(q));
+  $('grid').replaceChildren(...list.map(a=>{
+    const c=el('button','',{className:'card',onclick:()=>open(a)});
+    c.append(icon(a),el('b',a.title),el('small',a.description));return c}));
+  if(!list.length)$('grid').textContent='No apps found.';
+}
+fetch('repo.json').then(r=>r.json()).then(d=>{
+  apps=d.packages;
+  for(const c of ['all',...new Set(apps.map(a=>a.category))]){
+    const b=el('button',names[c]||c,{className:c===cat?'on':''});
+    b.onclick=()=>{cat=c;document.querySelector('.on').classList.remove('on');b.classList.add('on');draw()};
+    $('nav').append(b);
+  }
+  $('q').oninput=draw;draw();
+}).catch(()=>$('grid').textContent='Could not load the app list.');
+</script></body></html>
