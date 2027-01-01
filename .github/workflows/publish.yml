@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"  # daily, to pick up new 4TU and vWii apps
 
 permissions:
   contents: read
@@ -59,7 +61,19 @@ jobs:
                   md5=hashlib.md5(open(zip_path, "rb").read()).hexdigest()))
           json.dump({"packages": packages}, open("site/repo.json", "w"), indent=2)
           PY
-      - run: cp index.html site/
+      - uses: actions/checkout@v4
+        with:
+          repository: blueshellmods/BlueStore
+          path: app
+      - name: Build the website
+        run: |
+          cp index.html site/
+          mkdir -p site/res
+          cp -r app/resin/res/hero app/resin/res/gamepad.png app/resin/res/default.png app/resin/res/sfx_*.wav app/resin/res/music.wav site/res/
+          cp app/resin/res/logo.png site/res/
+          sudo apt-get install -y ffmpeg
+          for f in site/res/hero/*.mpg; do ffmpeg -loglevel error -i "$f" -an -pix_fmt yuv420p -movflags +faststart "${f%.mpg}.mp4"; rm "$f"; done
+          python3 tools/web.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
