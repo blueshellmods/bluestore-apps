@@ -34,7 +34,7 @@ dialog{background:#27282d;color:#fff;border:1px solid #3a3b40;border-radius:24px
 <script>
 const $=id=>document.getElementById(id);
 const TABS=['Home','Browse','Search','Library','Settings'];
-const FRONT=['pacmanduels','sonicmania','our64','ppsspp','wiiustation','dynamisal','moonlight','retroarch','unboundhq','uflow'];
+let FRONT=['pacmanduels'];
 const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media',mod:'Mods'};
 const SHORT={emulators:'emu',utilities:'tool',games:'game',demos:'game'};
 const KIND={emu:'Emulator',tool:'Tool',game:'Game',media:'Media',mod:'Mod'};
@@ -68,7 +68,7 @@ function home(){
     out.push(el('section',{className:'hero'},el('img',{src:art+'.png',className:'back',alt:'',onerror(){this.remove()}}),
       el('div',{},logo,el('p',{textContent:s.description}),el('div',{className:'bar'},get(s),btn('Details',()=>details(s)))),
       el('div',{className:'pad'},img('res/gamepad.png'),still,clip)),
-      el('div',{className:'rail'},...picks.map(a=>{const b=btn('',()=>{featured=a.id;draw()},a===s?'on':'');b.title=a.title;b.append(img(a.icon));return b})));
+      picks.length<2?'':el('div',{className:'rail'},...picks.map(a=>{const b=btn('',()=>{featured=a.id;draw()},a===s?'on':'');b.title=a.title;b.append(img(a.icon));return b})));
   }
   const row=(title,c)=>out.push(el('div',{className:'bar'},el('h2',{textContent:title}),btn('See all',()=>go('Browse',c,1))),grid(apps.filter(a=>a.console==='Wii U'&&a.category===c).slice(0,4)));
   row('Emulators to try','emu');
@@ -106,5 +106,6 @@ function draw(){
 }
 for(const t of TABS)$('top').insertBefore(el('button',{textContent:t,onclick:()=>go(t)}),$('clock'));
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});tick();setInterval(tick,10000);
+fetch('front.json').then(r=>r.json()).then(f=>{FRONT=f;if(apps.length)draw()}).catch(()=>{});
 fetch('web.json').then(r=>r.json()).then(d=>{apps=d.map(a=>({...a,category:SHORT[a.category]||a.category}));draw()}).catch(()=>$('main').textContent='Could not load the app list.');
 </script></body></html>
