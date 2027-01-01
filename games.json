@@ -113,10 +113,10 @@
     "title": "Unbound HQ",
     "author": "tonytrawl",
     "category": "tool",
-    "version": "1.5-r73",
+    "version": "1.5-r72",
     "description": "Black Ops II and Ghosts Unbound manager",
     "details": "Updates Unbound and installs mods and maps. Requires your own game with its official update.",
-    "download": "https://github.com/tonytrawl/bo2-unbound/releases/download/hq-v1.5-r73/Unbound-HQ.wuhb",
+    "download": "https://github.com/tonytrawl/bo2-unbound/releases/download/hq-v1.5-r72/Unbound-HQ.wuhb",
     "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/unboundhq.png",
     "install_to": "wiiu/apps/Unbound-HQ/Unbound-HQ.wuhb"
   },

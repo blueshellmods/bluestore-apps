@@ -1,5 +1,5 @@
 # builds web.json for the website from the same lists the Wii U app uses
-import json, re, urllib.request
+import json, os, re, urllib.request
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "BlueStore-site"})
@@ -41,6 +41,8 @@ for a in fetch(osc + "v4/contents") or fetch(osc + "v3/contents") or []:
         add(a["slug"], a.get("name", a["slug"]), a.get("author", ""), a.get("category", ""), a.get("version", ""),
             d.get("short", ""), d.get("long", ""), icon or "res/default.png", zip, "vWii")
 
+if os.path.exists("site/modlinks.json"):
+    apps.extend(json.load(open("site/modlinks.json")))
 json.dump(apps, open("site/web.json", "w"))
 
 # the front page list is the same file the app is built from
