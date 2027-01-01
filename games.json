@@ -121,42 +121,6 @@
     "install_to": "wiiu/apps/Unbound-HQ/Unbound-HQ.wuhb"
   },
   {
-    "id": "wiistreetu-usa",
-    "title": "Wii Street U Revival (USA)",
-    "author": "Clone-34242342",
-    "category": "game",
-    "version": "0.4.21",
-    "description": "Brings Wii Street U back (USA)",
-    "details": "Requires Wii Street U v144 (USA), Aroma and SDCafiine. Large download.",
-    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-USA.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
-    "extract": true
-  },
-  {
-    "id": "wiistreetu-eur",
-    "title": "Wii Street U Revival (EUR)",
-    "author": "Clone-34242342",
-    "category": "game",
-    "version": "0.4.21",
-    "description": "Brings Wii Street U back (EUR)",
-    "details": "Requires Wii Street U v144 (EUR), Aroma and SDCafiine. Large download.",
-    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-EUR.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
-    "extract": true
-  },
-  {
-    "id": "wiistreetu-jpn",
-    "title": "Wii Street U Revival (JPN)",
-    "author": "Clone-34242342",
-    "category": "game",
-    "version": "0.4.21",
-    "description": "Brings Wii Street U back (JPN)",
-    "details": "Requires Wii Street U v144 (JPN), Aroma and SDCafiine. Large download.",
-    "download": "https://github.com/Clone-34242342/WiiStreetU-Revival/releases/download/v0.4.21/Wii-Street-U-Revival-Archive-JPN.zip",
-    "icon": "https://raw.githubusercontent.com/blueshellmods/bluestore-apps/main/icons/wiistreetu.png",
-    "extract": true
-  },
-  {
     "id": "recent-app-menu",
     "title": "Recent App Menu",
     "author": "BatMANe-Super64",
