@@ -33,7 +33,7 @@ dialog{background:#27282d;color:#fff;border:1px solid #3a3b40;border-radius:24px
 <main id="main">Loading…</main><dialog id="box"></dialog>
 <script>
 const $=id=>document.getElementById(id);
-const TABS=['Home','Browse','Search','Library','Settings'];
+const TABS=['Home','Browse','Mods','Search','Library','Settings'];
 let FRONT=['pacmanduels'];
 const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media',mod:'Mods'};
 const SHORT={emulators:'emu',utilities:'tool',games:'game',demos:'game'};
@@ -89,6 +89,10 @@ function draw(){
   let out=[el('h1',{textContent:tab})];
   if(tab==='Home')out=home();
   if(tab==='Browse')out.push(el('div',{className:'bar'},...Object.entries(CATS).map(([k,n])=>btn(n,()=>{cat=k;draw()},k===cat?'on':'')),el('span',{style:'flex:1'}),...consoles()),results());
+  if(tab==='Mods'){
+    const list=apps.filter(a=>a.category==='mod');
+    out.push(el('p',{textContent:'One-tap install is in the BlueStore app. Downloads here come from GameBanana.'}),list.length?grid(list):el('p',{textContent:'No mods yet.'}));
+  }
   if(tab==='Search'){
     const box=el('div',{},results());
     out.push(el('input',{type:'search',placeholder:'Type to search',value:query,ariaLabel:'Search',oninput:e=>{query=e.target.value;box.replaceChildren(results())}}),el('div',{className:'bar'},...consoles()),box);
