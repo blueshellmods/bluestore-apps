@@ -1,61 +1,110 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlueStore</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlueStore</title>
 <style>
-:root{--bg:#101115;--panel:#1a1c23;--text:#fff;--dim:#8d96ad;--blue:#2f7df6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) radial-gradient(#ffffff14 1.5px,transparent 1.5px) 0 0/22px 22px;color:var(--text);font:15px system-ui,sans-serif;display:flex;min-height:100vh}
-nav{width:200px;background:var(--panel);padding:20px 12px;flex-shrink:0}
-h1{margin:0 8px 20px;color:var(--blue);font-size:24px}
-button,input,.get{font:inherit;color:inherit;border:0;border-radius:10px;background:var(--panel);padding:10px 14px}
-nav button{display:block;width:100%;text-align:left;cursor:pointer;text-transform:capitalize}
-button.on,.get{background:var(--blue)}
-main{flex:1;padding:20px;min-width:0}
-input{width:100%;margin-bottom:18px}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{display:block;text-align:left;cursor:pointer;padding:12px;border:2px solid transparent}
-.card:hover,.card:focus-visible{border-color:var(--blue)}
-img{width:100%;aspect-ratio:256/150;object-fit:contain;border-radius:8px}
-.card b{display:block;margin-top:8px}small{color:var(--dim)}
-dialog{background:var(--panel);color:var(--text);border:2px solid var(--blue);border-radius:14px;width:min(520px,92vw)}
-dialog::backdrop{background:#000b}
-.get{display:inline-block;text-decoration:none;margin-right:8px}
-dialog button{background:#2b2e38;cursor:pointer}
-@media(max-width:640px){body{display:block}nav{width:auto;display:flex;gap:6px;overflow-x:auto;padding:10px}nav button{width:auto}h1{margin:6px 8px;font-size:20px}}
+body{margin:0;min-height:100vh;color:#fff;font:16px "Open Sans",system-ui,sans-serif;background:radial-gradient(circle,#a0b4bc29 1.4px,transparent 1.7px) 0 0/20px 20px,radial-gradient(60% 70% at 78% 6%,#2563eb42,#0000 70%) fixed,radial-gradient(55% 80% at 4% 30%,#3c82ff1f,#0000 70%) fixed,#1f2023}
+header{position:sticky;top:0;z-index:2;background:#1a1b1e;display:flex;align-items:center;gap:8px;padding:10px 32px;min-height:76px;overflow-x:auto}
+header img{height:56px;margin-right:24px}#clock{margin-left:auto}
+main{max-width:1280px;margin:auto;padding:16px 32px 48px}
+button,.pill{font:inherit;color:#fff;border:0;border-radius:99px;background:#2a2d37;padding:11px 24px;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.on,.get{background:linear-gradient(90deg,#2f86ff,#234fe0);box-shadow:0 5px 14px #2563eb66,inset 0 1px #ffffff70}
+header button{background:none;color:#8d93a3}header button.on{background:linear-gradient(90deg,#2f86ff,#234fe0);color:#fff}
+button:focus-visible,.pill:focus-visible,.card:hover,.tile:hover{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 22px #4f9bff}
+h1{font-size:34px;margin:6px 0 14px}h2{font-size:26px;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.bar h2{margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card,.row{background:#27282d;border:1px solid #3a3b40;border-radius:20px;padding:12px}
+.card{cursor:pointer;text-align:left;white-space:normal;min-width:0}.card:hover{transform:scale(1.03)}
+.card img{width:100%;height:140px;object-fit:contain}
+.card b,.card small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{color:#8d93a3}
+.row{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:14px 20px}.row img{width:88px;height:64px;object-fit:contain}.row div{flex:1;min-width:0}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:16px;min-height:420px}
+.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:-1;-webkit-mask:radial-gradient(closest-side,#000 40%,#0000);mask:radial-gradient(closest-side,#000 40%,#0000)}
+.logo{width:100%;max-height:200px;object-fit:contain}
+.pad{position:relative;container-type:inline-size}.pad>img{display:block;width:100%}
+.pad .screen{position:absolute;left:22.83%;top:21.7%;width:55.67%;height:58.5%;object-fit:cover}
+.rail{display:flex;gap:9px;overflow-x:auto;padding:6px}.rail button{flex:0 0 166px;height:100px;padding:6px;border-radius:16px;background:#27282d}.rail button.on{background:#2563eb}.rail img{width:100%;height:100%;object-fit:contain}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.tile{height:96px;border-radius:20px;text-align:left;font-size:22px;align-self:start}
+input{width:100%;font:inherit;color:#fff;background:#27282d;border:1px solid #3a3b40;border-radius:28px;padding:15px 24px}
+dialog{background:#27282d;color:#fff;border:1px solid #3a3b40;border-radius:24px;width:min(640px,92vw);padding:24px}dialog::backdrop{background:#000c}dialog>img{width:100%;height:190px;object-fit:contain}
+@media(max-width:760px){header,main{padding-left:14px;padding-right:14px}header img{margin-right:4px;height:40px}header button{padding:10px}#clock{display:none}.hero{grid-template-columns:1fr}}
 </style></head><body>
-<nav id="nav"><h1>BlueStore</h1></nav>
-<main><input id="q" type="search" placeholder="Search apps" aria-label="Search apps"><div id="grid">Loading…</div></main>
-<dialog id="box"></dialog>
+<header id="top"><img src="res/logo.png" alt="BlueStore"><span id="clock"></span></header>
+<main id="main">Loading…</main><dialog id="box"></dialog>
 <script>
 const $=id=>document.getElementById(id);
-const names={all:'All apps',game:'Games',emu:'Emulators',tool:'Tools',advanced:'Advanced',media:'Media'};
-let apps=[],cat='all';
-function el(tag,text,props){const e=document.createElement(tag);if(text)e.textContent=text;return Object.assign(e,props)}
-function icon(a){return el('img','',{src:`packages/${a.name}/icon.png`,alt:'',loading:'lazy'})}
-const size=a=>(a.filesize/1024).toFixed(1)+' MB';
-function open(a){
-  const close=el('button','Close',{onclick:()=>$('box').close()});
-  $('box').replaceChildren(icon(a),el('h2',a.title),el('small',`${a.author} · v${a.version} · ${size(a)}`),
-    el('p',a.details||a.description),
-    el('a','Download SD card zip',{className:'get',href:`zips/${a.name}.zip`}),close,
-    el('p','Unzip onto the root of your SD card.'));
+const TABS=['Home','Browse','Search','Library','Settings'];
+const FRONT=['pacmanduels','sonicmania','our64','ppsspp','wiiustation','dynamisal','moonlight','retroarch','unboundhq','uflow'];
+const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media',mod:'Mods'};
+const SHORT={emulators:'emu',utilities:'tool',games:'game',demos:'game'};
+const KIND={emu:'Emulator',tool:'Tool',game:'Game',media:'Media',mod:'Mod'};
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let apps=[],tab='Home',cat='_all',con=0,query='',featured='',sound=load('sfx',true),mine=load('mine',[]);
+const music=new Audio('res/music.wav');music.loop=true;
+const sfx=n=>{if(sound)new Audio(`res/sfx_${n}.wav`).play().catch(()=>{})};
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const btn=(text,fn,cls='')=>el('button',{textContent:text,className:cls,onclick:e=>{e.stopPropagation();sfx('select');fn()}});
+const img=(src,cls='')=>el('img',{src,className:cls,alt:'',loading:'lazy',onerror(){this.onerror=null;this.src='res/default.png'}});
+const kind=a=>KIND[a.category]||'App';
+function get(a){const l=el('a',{className:'pill get',href:a.zip,textContent:'Get',onclick:e=>{e.stopPropagation();sfx('done');if(!mine.includes(a.id)){mine.push(a.id);save('mine',mine)}}});return l}
+function details(a){
+  $('box').replaceChildren(img(a.icon),el('h2',{textContent:a.title}),el('small',{textContent:`${a.author} · v${a.version} · ${a.console}`}),
+    el('p',{textContent:a.details||a.description,style:'white-space:pre-line'}),el('div',{className:'bar'},get(a),btn('Close',()=>$('box').close())),
+    el('small',{textContent:a.console==='vWii'?'For vWii: unzip onto your SD card and run it from the Homebrew Channel.':'Unzip onto the root of your SD card.'}));
   $('box').showModal();
 }
-function draw(){
-  const q=$('q').value.toLowerCase();
-  const list=apps.filter(a=>(cat==='all'||a.category===cat)&&(a.title+a.author+a.description).toLowerCase().includes(q));
-  $('grid').replaceChildren(...list.map(a=>{
-    const c=el('button','',{className:'card',onclick:()=>open(a)});
-    c.append(icon(a),el('b',a.title),el('small',a.description));return c}));
-  if(!list.length)$('grid').textContent='No apps found.';
-}
-fetch('repo.json').then(r=>r.json()).then(d=>{
-  apps=d.packages;
-  for(const c of ['all',...new Set(apps.map(a=>a.category))]){
-    const b=el('button',names[c]||c,{className:c===cat?'on':''});
-    b.onclick=()=>{cat=c;document.querySelector('.on').classList.remove('on');b.classList.add('on');draw()};
-    $('nav').append(b);
+function card(a){return el('div',{className:'card',tabIndex:0,onclick:()=>{sfx('select');details(a)},onkeydown:e=>{if(e.key==='Enter')details(a)}},
+  img(a.icon),el('b',{textContent:a.title}),el('small',{textContent:`${kind(a)} · ${a.console}`}))}
+const grid=list=>el('div',{className:'grid'},...list.map(card));
+function go(t,c,n){tab=t;if(c)cat=c;if(n!=null)con=n;sfx('tab');draw();scrollTo(0,0)}
+function home(){
+  const picks=FRONT.map(n=>apps.find(a=>a.id.toLowerCase()===n||a.title.toLowerCase()===n)).filter(Boolean).slice(0,7);
+  const out=[],s=picks.find(a=>a.id===featured)||picks[0];
+  if(s){
+    const art=`res/hero/${s.id}`,logo=el('img',{src:art+'_logo.png',className:'logo',alt:s.title,onerror(){this.onerror=null;this.src=s.icon}});
+    const still=el('img',{src:art+'_screen.png',className:'screen',alt:'',onerror(){this.onerror=null;this.src=s.icon}});
+    const clip=el('video',{className:'screen',src:art+'.mp4',muted:true,autoplay:true,loop:true,playsInline:true,onerror(){this.remove()}});
+    out.push(el('section',{className:'hero'},el('img',{src:art+'.png',className:'back',alt:'',onerror(){this.remove()}}),
+      el('div',{},logo,el('p',{textContent:s.description}),el('div',{className:'bar'},get(s),btn('Details',()=>details(s)))),
+      el('div',{className:'pad'},img('res/gamepad.png'),still,clip)),
+      el('div',{className:'rail'},...picks.map(a=>{const b=btn('',()=>{featured=a.id;draw()},a===s?'on':'');b.title=a.title;b.append(img(a.icon));return b})));
   }
-  $('q').oninput=draw;draw();
-}).catch(()=>$('grid').textContent='Could not load the app list.');
+  const row=(title,c)=>out.push(el('div',{className:'bar'},el('h2',{textContent:title}),btn('See all',()=>go('Browse',c,1))),grid(apps.filter(a=>a.console==='Wii U'&&a.category===c).slice(0,4)));
+  row('Emulators to try','emu');
+  const tile=(name,c,n,color)=>{const b=btn(name,()=>go('Browse',c,n),'tile');b.style.background=color;return b};
+  out.push(el('div',{className:'bar'},el('h2',{textContent:'Browse by category'})),el('div',{className:'tiles'},tile('Games','game',1,'#1d4ed8'),tile('Emulators','emu',1,'#0c3a85'),tile('Tools','tool',1,'#172554'),tile('vWii','_all',2,'#243f8f')));
+  row('Handy tools','tool');
+  return out;
+}
+function results(){
+  const q=query.toLowerCase();
+  const list=apps.filter(a=>(!con||a.console===['','Wii U','vWii'][con])&&(tab==='Search'?(a.title+a.author+a.description).toLowerCase().includes(q):cat==='_all'||a.category===cat));
+  return list.length?grid(list):el('p',{textContent:'No apps found.'});
+}
+const consoles=()=>['All','Wii U','vWii'].map((n,i)=>btn(n,()=>{con=i;draw()},i===con?'on':''));
+const row=(title,sub,...right)=>el('div',{className:'row'},el('div',{},el('b',{textContent:title}),el('br'),el('small',{textContent:sub})),...right);
+function draw(){
+  [...document.querySelectorAll('header button')].forEach(b=>b.classList.toggle('on',b.textContent===tab));
+  let out=[el('h1',{textContent:tab})];
+  if(tab==='Home')out=home();
+  if(tab==='Browse')out.push(el('div',{className:'bar'},...Object.entries(CATS).map(([k,n])=>btn(n,()=>{cat=k;draw()},k===cat?'on':'')),el('span',{style:'flex:1'}),...consoles()),results());
+  if(tab==='Search'){
+    const box=el('div',{},results());
+    out.push(el('input',{type:'search',placeholder:'Type to search',value:query,ariaLabel:'Search',oninput:e=>{query=e.target.value;box.replaceChildren(results())}}),el('div',{className:'bar'},...consoles()),box);
+  }
+  if(tab==='Library'){
+    const list=apps.filter(a=>mine.includes(a.id));
+    out.push(...list.map(a=>{const r=row(a.title,kind(a)+' · Downloaded in this browser',get(a),btn('Remove',()=>{mine=mine.filter(i=>i!==a.id);save('mine',mine);draw()}));r.prepend(img(a.icon));return r}));
+    if(!list.length)out.push(el('p',{textContent:'Nothing downloaded yet. Find apps in Browse.'}));
+  }
+  if(tab==='Settings')out.push(row('App lists','BlueStore, 4TU and Open Shop Channel (vWii)'),
+    row('Sound effects','Clicks and chimes',btn(sound?'On':'Off',()=>{sound=!sound;save('sfx',sound);draw()})),
+    row('Music','Background music in the store',btn(music.paused?'Off':'On',()=>{music.paused?music.play().then(draw):(music.pause(),draw())})),
+    row('About BlueStore','By blueshellmods',el('a',{className:'pill',textContent:'View',href:'https://github.com/blueshellmods/BlueStore'})));
+  $('main').replaceChildren(...out);
+}
+for(const t of TABS)$('top').insertBefore(el('button',{textContent:t,onclick:()=>go(t)}),$('clock'));
+const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});tick();setInterval(tick,10000);
+fetch('web.json').then(r=>r.json()).then(d=>{apps=d.map(a=>({...a,category:SHORT[a.category]||a.category}));draw()}).catch(()=>$('main').textContent='Could not load the app list.');
 </script></body></html>
