@@ -42,4 +42,12 @@ for a in fetch(osc + "v4/contents") or fetch(osc + "v3/contents") or []:
             d.get("short", ""), d.get("long", ""), icon or "res/default.png", zip, "vWii")
 
 json.dump(apps, open("site/web.json", "w"))
+
+# the front page list is the same file the app is built from
+try:
+    front = open("app/gui/FrontPage.hpp").read()
+    block = re.search(r"FRONT_PAGE\[\] = \{(.*?)\};", front, re.S).group(1)
+    json.dump(re.findall(r'"([^"]*)"', block), open("site/front.json", "w"))
+except (OSError, AttributeError):
+    print("::warning::No front page list found, showing Pac-Man Duels")
 print(len(apps), "apps on the website")
