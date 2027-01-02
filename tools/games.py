@@ -15,6 +15,10 @@ def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "BlueStore-site"})
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
+def banner(info):
+    url = str(info.get("_sBannerUrl", ""))
+    return url if url.startswith("http") else ""
+
 def plain(name):
     return re.sub(r"[^a-z0-9]", "", name.lower().replace("é", "e"))
 
@@ -69,17 +73,18 @@ for name in NAMES:
             banana = match[0]["_idRow"]
         info = json.loads(get(f"https://gamebanana.com/apiv11/Game/{banana}/ProfilePage"))
         icon = picture(info)
+        wide = banner(info)
         if not icon:
             print(f"::warning::{name}: no picture, fields were {list(info)}")
     except Exception as e:
         print(f"::warning::{name}: {e}")
         if name not in KNOWN:
             continue
-        banana, icon = KNOWN[name], ""
+        banana, icon, wide = KNOWN[name], "", ""
     ids = FIXED.get(name) or [titles.get((plain(name), r), "") for r in ("USA", "EUR", "JPN")]
     if not any(ids):
         print(f"::warning::{name}: no title ID, so browsing works but installing won't")
-    games.append(dict(name=name, banana=banana, icon=icon, ids=ids))
+    games.append(dict(name=name, banana=banana, icon=icon, banner=wide, ids=ids))
 
 json.dump(games, open("site/modgames.json", "w"))
 print(len(games), "games in the Mods tab")

@@ -15,7 +15,10 @@ h1{font-size:34px;margin:6px 0 14px}h2{font-size:26px;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card,.row{background:#27282d;border:1px solid #3a3b40;border-radius:20px;padding:12px}
 .card{cursor:pointer;text-align:left;white-space:normal;min-width:0}.card:hover{transform:scale(1.03)}
-.card img{width:100%;height:140px;object-fit:contain}
+.card img{width:100%;aspect-ratio:8/3;object-fit:contain;border-radius:10px}.wide img{object-fit:cover}.card:focus{outline:3px solid #fff;outline-offset:3px}
+.foot{display:flex;align-items:center;gap:8px;margin-top:8px}.foot>div{flex:1;min-width:0}.foot .pill,.foot button{padding:8px 14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2563eb;padding:12px 24px;border-radius:99px;z-index:9}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card b,.card small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{color:#8d93a3}
 .row{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:14px 20px}.row img{width:88px;height:64px;object-fit:contain}.row div{flex:1;min-width:0}
 .hero{position:relative;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:16px;min-height:420px}
@@ -35,30 +38,33 @@ dialog{background:#27282d;color:#fff;border:1px solid #3a3b40;border-radius:24px
 const $=id=>document.getElementById(id);
 const TABS=['Home','Browse','Mods','Search','Library','Settings'];
 let FRONT=['pacmanduels'],sure='';
-const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media',mod:'Mods'};
+const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media'};
 const SHORT={emulators:'emu',utilities:'tool',games:'game',demos:'game'};
 const KIND={emu:'Emulator',tool:'Tool',game:'Game',media:'Media',mod:'Mod'};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const SORTS=['Default','A to Z','Shuffled'],view=load('view',{});
-let sort=view.sort||0,order=new Map(),apps=[],tab='Home',cat=view.cat||'_all',con=view.con||0,query='',featured='',sound=load('sfx',true),mine=load('mine',[]);
+let sort=view.sort||0,order=new Map(),apps=[],tab='Home',cat=view.cat&&view.cat!=='mod'?view.cat:'_all',con=view.con||0,query='',featured='',sound=load('sfx',true),mine=load('mine',[]);
 const music=new Audio('res/music.wav');music.loop=true;
 const sfx=n=>{if(sound)new Audio(`res/sfx_${n}.wav`).play().catch(()=>{})};
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const btn=(text,fn,cls='')=>el('button',{textContent:text,className:cls,onclick:e=>{e.stopPropagation();sfx('select');fn()}});
 const img=(src,cls='')=>el('img',{src,className:cls,alt:'',loading:'lazy',onerror(){this.onerror=null;this.src='res/default.png'}});
 const kind=a=>KIND[a.category]||'App';
-function get(a){const l=el('a',{className:'pill get',href:a.zip,textContent:'Get',onclick:e=>{e.stopPropagation();sfx('done');if(!mine.includes(a.id)){mine.push(a.id);save('mine',mine)}}});return l}
+function get(a){const l=el('a',{className:'pill get',href:a.zip,textContent:!mine.includes(a.id)?'Get':got[a.id]&&got[a.id]!==a.version?'Update':'Get again',onclick:e=>{e.stopPropagation();sfx('done');got[a.id]=a.version;save('got',got);toast(a.title+' is downloading');setTimeout(draw,50);if(!mine.includes(a.id)){mine.push(a.id);save('mine',mine)}}});return l}
 function details(a){
   $('box').replaceChildren(img(a.icon),el('h2',{textContent:a.title}),el('small',{textContent:`${a.author} · v${a.version} · ${a.console}`}),
-    el('p',{textContent:a.details||a.description,style:'white-space:pre-line'}),el('div',{className:'bar'},get(a),btn('Close',()=>$('box').close())),
+    el('p',{textContent:a.details||a.description,style:'white-space:pre-line'}),el('div',{className:'bar'},get(a),fav(a),btn('Close',()=>$('box').close())),
     el('small',{textContent:a.console==='vWii'?'For vWii: unzip onto your SD card and run it from the Homebrew Channel.':'Unzip onto the root of your SD card.'}));
   $('box').showModal();
 }
 function card(a){return el('div',{className:'card',tabIndex:0,onclick:()=>{sfx('select');details(a)},onkeydown:e=>{if(e.key==='Enter')details(a)}},
-  img(a.icon),el('b',{textContent:a.title}),el('small',{textContent:`${kind(a)} · ${a.console}`}))}
+  img(a.icon),el('div',{className:'foot'},el('div',{},el('b',{textContent:a.title}),el('small',{textContent:`${kind(a)} · ${a.console}`})),
+    !mine.includes(a.id)?get(a):got[a.id]&&got[a.id]!==a.version?get(a):btn('View',()=>details(a),'get')))}
+function toast(t){const n=el('div',{className:'toast',role:'status',textContent:t});document.body.append(n);setTimeout(()=>n.remove(),2500)}
+const fav=a=>{const b=btn(favs.includes(a.id)?'★ Favorited':'☆ Favorite',()=>{favs=favs.includes(a.id)?favs.filter(i=>i!==a.id):[...favs,a.id];save('favs',favs);b.textContent=favs.includes(a.id)?'★ Favorited':'☆ Favorite';draw()});return b}
 const grid=list=>el('div',{className:'grid'},...list.map(card));
-function go(t,c,n){tab=t;if(c)cat=c;if(n!=null)con=n;sfx('tab');draw();scrollTo(0,0)}
+function go(t,c,n){tab=t;history.pushState(null,'','#'+t.toLowerCase());if(c)cat=c;if(n!=null)con=n;sfx('tab');draw();scrollTo(0,0)}
 function home(){
   const picks=FRONT.map(n=>apps.find(a=>a.id.toLowerCase()===n||a.title.toLowerCase()===n)).filter(Boolean).slice(0,7);
   const out=[],s=picks.find(a=>a.id===featured)||picks[0];
@@ -89,6 +95,7 @@ function results(){
 const consoles=()=>['All','Wii U','vWii'].map((n,i)=>btn(n,()=>{con=i;draw()},i===con?'on':''));
 const row=(title,sub,...right)=>el('div',{className:'row'},el('div',{},el('b',{textContent:title}),el('br'),el('small',{textContent:sub})),...right);
 let games=[];
+let got=load('got',{}),favs=load('favs',[]);
 fetch('modgames.json').then(r=>r.json()).then(g=>{games=g;if(apps.length)draw()}).catch(()=>{});
 let game='',list=[],page=0,more=false,note='';
 async function loadMods(){
@@ -102,7 +109,7 @@ async function loadMods(){
   draw();
 }
 function mods(){
-  if(!game)return [el('div',{className:'grid'},...games.map(g=>el('div',{className:'card',tabIndex:0,onclick:()=>{sfx('select');game=g.name;list=[];page=0;more=false;loadMods()}},img(g.icon||'res/default.png'),el('b',{textContent:g.name}))))];
+  if(!game)return [el('div',{className:'grid wide'},...games.map(g=>el('div',{className:'card',tabIndex:0,onclick:()=>{sfx('select');game=g.name;list=[];page=0;more=false;loadMods()}},img(g.banner||g.icon||'res/default.png'),el('b',{textContent:g.name}))))];
   const cards=list.map(r=>{const i=r._aPreviewMedia?._aImages?.[0];return el('a',{className:'card',href:`https://gamebanana.com/mods/${r._idRow}`,target:'_blank',rel:'noopener',style:'color:inherit;text-decoration:none'},
     img(i?`${i._sBaseUrl}/${i._sFile220||i._sFile}`:'res/default.png'),el('b',{textContent:r._sName}),el('small',{textContent:r._aSubmitter?._sName||''}))});
   return [el('div',{className:'bar'},btn('All games',()=>{game='';draw()}),el('h2',{textContent:game})),el('div',{className:'grid'},...cards),
@@ -124,6 +131,8 @@ function draw(){
   if(tab==='Library'){
     const list=apps.filter(a=>mine.includes(a.id));
     out.push(...list.map(a=>{const r=row(a.title,kind(a)+' · v'+a.version+' · Downloaded in this browser',get(a),btn(sure===a.id?'Press again':'Remove',()=>{if(sure!==a.id)sure=a.id;else{sure='';mine=mine.filter(i=>i!==a.id);save('mine',mine)}draw()}));r.prepend(img(a.icon));return r}));
+    const f=apps.filter(a=>favs.includes(a.id));
+    if(f.length)out.push(el('h2',{textContent:'Favorites'}),grid(f));
     if(!list.length)out.push(el('p',{textContent:'Nothing downloaded yet. Find apps in Browse.'}));
   }
   if(tab==='Settings')out.push(row('App lists','BlueStore, 4TU and Open Shop Channel (vWii)'),
@@ -132,12 +141,36 @@ function draw(){
     row('About BlueStore','By blueshellmods',el('a',{className:'pill',textContent:'View',href:'https://github.com/blueshellmods/BlueStore'})));
   $('main').replaceChildren(...out);
 }
+const fromHash=()=>{tab=TABS.find(t=>'#'+t.toLowerCase()===location.hash)||'Home';if(apps.length)draw()};
+addEventListener('popstate',fromHash);fromHash();
+const items=()=>[...($('box').open?$('box'):document).querySelectorAll('button,a.pill,a.card,div.card,input')].filter(e=>e.offsetParent||e.closest('header,dialog'));
+function move(dx,dy){
+  const all=items(),cur=document.activeElement;if(!all.includes(cur))return all[0]?.focus();
+  const mid=e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]},[x,y]=mid(cur);
+  const best=all.map(e=>{const [a,b]=mid(e),f=(a-x)*dx+(b-y)*dy;return [e,f>5?f+3*Math.abs((a-x)*dy+(b-y)*dx):1e9]}).sort((a,b)=>a[1]-b[1])[0];
+  if(best[1]<1e9){best[0].focus();best[0].scrollIntoView({block:'nearest'});sfx('move')}
+}
+const back=()=>{if($('box').open)$('box').close();else if(tab==='Mods'&&game){game='';draw()}else if(tab!=='Home')go('Home')};
+const shift=d=>{if(!$('box').open)go(TABS[(TABS.indexOf(tab)+d+TABS.length)%TABS.length])};
+let held=[];
+function pad(){
+  const p=navigator.getGamepads?.()[0];
+  if(p){const now=p.buttons.map(b=>b.pressed);
+    const on={0:()=>document.activeElement.click(),1:back,4:()=>shift(-1),5:()=>shift(1),12:()=>move(0,-1),13:()=>move(0,1),14:()=>move(-1,0),15:()=>move(1,0)};
+    for(const i in on)if(now[i]&&!held[i])on[i]();held=now}
+  requestAnimationFrame(pad);
+}
+pad();
 addEventListener('keydown',e=>{
+  const typing=e.target.tagName==='INPUT',d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(d&&!typing){e.preventDefault();return move(...d)}
+  if(!typing&&(e.key==='q'||e.key==='e'))return shift(e.key==='q'?-1:1);
+  if(!typing&&e.key==='/'){e.preventDefault();go('Search');document.querySelector('input').focus();return}
   if(e.key!=='Escape'||$('box').open)return;
   if(tab==='Mods'&&game){game='';draw()}else if(tab!=='Home')go('Home');
 });
 for(const t of TABS)$('top').insertBefore(el('button',{textContent:t,onclick:()=>go(t)}),$('clock'));
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});tick();setInterval(tick,10000);
 fetch('front.json').then(r=>r.json()).then(f=>{FRONT=f;if(apps.length)draw()}).catch(()=>{});
-fetch('web.json').then(r=>r.json()).then(d=>{apps=d.map(a=>({...a,category:SHORT[a.category]||a.category}));draw()}).catch(()=>$('main').textContent='Could not load the app list.');
+fetch('web.json').then(r=>r.json()).then(d=>{apps=d.filter(a=>a.category!=='mod').map(a=>({...a,category:SHORT[a.category]||a.category}));draw()}).catch(()=>$('main').textContent='Could not load the app list.');
 </script></body></html>
