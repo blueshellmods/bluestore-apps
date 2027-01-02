@@ -16,8 +16,14 @@ def get(url):
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
 def banner(info):
-    url = str(info.get("_sBannerUrl", ""))
-    return url if url.startswith("http") else ""
+    """The wide picture GameBanana shows in its game lists."""
+    media = info.get("_aPreviewMedia") or {}
+    url = ""
+    for image in media.get("_aImages", []) if isinstance(media, dict) else []:
+        if image.get("_sType") == "banner":
+            url = image.get("_sUrl") or f'{image.get("_sBaseUrl", "")}/{image.get("_sFile", "")}'
+    url = url or str(info.get("_sBannerUrl", ""))
+    return url if url.startswith("http") and not url.endswith("/_.gif") else ""
 
 def plain(name):
     return re.sub(r"[^a-z0-9]", "", name.lower().replace("é", "e"))
