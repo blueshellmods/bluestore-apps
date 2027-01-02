@@ -34,13 +34,14 @@ dialog{background:#27282d;color:#fff;border:1px solid #3a3b40;border-radius:24px
 <script>
 const $=id=>document.getElementById(id);
 const TABS=['Home','Browse','Mods','Search','Library','Settings'];
-let FRONT=['pacmanduels'];
+let FRONT=['pacmanduels'],sure='';
 const CATS={_all:'Everything',game:'Games',emu:'Emulators',tool:'Tools',media:'Media',mod:'Mods'};
 const SHORT={emulators:'emu',utilities:'tool',games:'game',demos:'game'};
 const KIND={emu:'Emulator',tool:'Tool',game:'Game',media:'Media',mod:'Mod'};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let apps=[],tab='Home',cat='_all',con=0,query='',featured='',sound=load('sfx',true),mine=load('mine',[]);
+const SORTS=['Default','A to Z','Shuffled'],view=load('view',{});
+let sort=view.sort||0,order=new Map(),apps=[],tab='Home',cat=view.cat||'_all',con=view.con||0,query='',featured='',sound=load('sfx',true),mine=load('mine',[]);
 const music=new Audio('res/music.wav');music.loop=true;
 const sfx=n=>{if(sound)new Audio(`res/sfx_${n}.wav`).play().catch(()=>{})};
 function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
@@ -80,7 +81,10 @@ function home(){
 function results(){
   const q=query.toLowerCase();
   const list=apps.filter(a=>(!con||a.console===['','Wii U','vWii'][con])&&(tab==='Search'?(a.title+a.author+a.description).toLowerCase().includes(q):cat==='_all'||a.category===cat));
-  return list.length?grid(list):el('p',{textContent:'No apps found.'});
+  if(sort===1)list.sort((a,b)=>a.title.localeCompare(b.title));
+  if(sort===2)list.sort((a,b)=>order.get(a)-order.get(b));
+  if(!list.length)return el('div',{className:'bar'},el('p',{textContent:'No apps found.'}),btn('Show everything',()=>{cat='_all';con=0;query='';draw()},'on'));
+  return el('div',{},el('p',{textContent:`${list.length} ${list.length===1?'app':'apps'}`}),grid(list));
 }
 const consoles=()=>['All','Wii U','vWii'].map((n,i)=>btn(n,()=>{con=i;draw()},i===con?'on':''));
 const row=(title,sub,...right)=>el('div',{className:'row'},el('div',{},el('b',{textContent:title}),el('br'),el('small',{textContent:sub})),...right);
@@ -105,10 +109,13 @@ function mods(){
     el('p',{textContent:note}),more||!page?btn(page?'Load more':'Try again',loadMods,'get'):''];
 }
 function draw(){
+  save('view',{cat,con,sort});
   [...document.querySelectorAll('header button')].forEach(b=>b.classList.toggle('on',b.textContent===tab));
   let out=[el('h1',{textContent:tab})];
   if(tab==='Home')out=home();
-  if(tab==='Browse')out.push(el('div',{className:'bar'},...Object.entries(CATS).map(([k,n])=>btn(n,()=>{cat=k;draw()},k===cat?'on':'')),el('span',{style:'flex:1'}),...consoles()),results());
+  if(tab==='Browse')out.push(el('div',{className:'bar'},...Object.entries(CATS).map(([k,n])=>btn(n,()=>{cat=k;draw()},k===cat?'on':'')),el('span',{style:'flex:1'}),...consoles(),
+    btn('Sort: '+SORTS[sort],()=>{sort=(sort+1)%3;if(sort===2)order=new Map(apps.map(a=>[a,Math.random()]));draw()}),
+    btn('Random',()=>{const pool=apps.filter(a=>(!con||a.console===['','Wii U','vWii'][con])&&(cat==='_all'||a.category===cat));if(pool.length)details(pool[Math.random()*pool.length|0])})),results());
   if(tab==='Mods')out.push(...mods());
   if(tab==='Search'){
     const box=el('div',{},results());
@@ -116,7 +123,7 @@ function draw(){
   }
   if(tab==='Library'){
     const list=apps.filter(a=>mine.includes(a.id));
-    out.push(...list.map(a=>{const r=row(a.title,kind(a)+' · Downloaded in this browser',get(a),btn('Remove',()=>{mine=mine.filter(i=>i!==a.id);save('mine',mine);draw()}));r.prepend(img(a.icon));return r}));
+    out.push(...list.map(a=>{const r=row(a.title,kind(a)+' · v'+a.version+' · Downloaded in this browser',get(a),btn(sure===a.id?'Press again':'Remove',()=>{if(sure!==a.id)sure=a.id;else{sure='';mine=mine.filter(i=>i!==a.id);save('mine',mine)}draw()}));r.prepend(img(a.icon));return r}));
     if(!list.length)out.push(el('p',{textContent:'Nothing downloaded yet. Find apps in Browse.'}));
   }
   if(tab==='Settings')out.push(row('App lists','BlueStore, 4TU and Open Shop Channel (vWii)'),
@@ -125,6 +132,10 @@ function draw(){
     row('About BlueStore','By blueshellmods',el('a',{className:'pill',textContent:'View',href:'https://github.com/blueshellmods/BlueStore'})));
   $('main').replaceChildren(...out);
 }
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||$('box').open)return;
+  if(tab==='Mods'&&game){game='';draw()}else if(tab!=='Home')go('Home');
+});
 for(const t of TABS)$('top').insertBefore(el('button',{textContent:t,onclick:()=>go(t)}),$('clock'));
 const tick=()=>$('clock').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});tick();setInterval(tick,10000);
 fetch('front.json').then(r=>r.json()).then(f=>{FRONT=f;if(apps.length)draw()}).catch(()=>{});
