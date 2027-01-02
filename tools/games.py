@@ -3,7 +3,7 @@
 import html, json, re, urllib.parse, urllib.request
 
 KNOWN = {"New Super Mario Bros. U": 6391, "Mario Kart 8": 5709, "Splatoon": 6170, "Super Mario 3D World": 5872}
-NAMES = list(KNOWN) + ["New Super Luigi U", "Super Smash Bros. for Wii U", "Super Mario Maker",
+NAMES = list(KNOWN) + ["Super Smash Bros. for Wii U", "Super Mario Maker",
     "The Legend of Zelda: Breath of the Wild", "The Legend of Zelda: The Wind Waker HD",
     "The Legend of Zelda: Twilight Princess HD", "Pikmin 3", "Yoshi's Woolly World",
     "Donkey Kong Country: Tropical Freeze", "Captain Toad: Treasure Tracker", "Mario Party 10",
@@ -17,6 +17,23 @@ def get(url):
 
 def plain(name):
     return re.sub(r"[^a-z0-9]", "", name.lower().replace("é", "e"))
+
+def picture(info):
+    """A game's image address, whichever way GameBanana sends it."""
+    for key in ("_sIconUrl", "_sBannerUrl", "_sPreviewUrl"):
+        if str(info.get(key, "")).startswith("http"):
+            return info[key]
+    media = info.get("_aPreviewMedia") or {}
+    for image in media.get("_aImages", []) if isinstance(media, dict) else []:
+        url = image.get("_sUrl") or image.get("_sFile", "")
+        if image.get("_sBaseUrl"):
+            url = f'{image["_sBaseUrl"]}/{image.get("_sFile", "")}'
+        if url.startswith("http"):
+            return url
+    return ""
+
+# names GameBanana uses that differ from the console's
+ALIAS = {"Super Smash Bros. for Wii U": "Super Smash Bros."}
 
 # title IDs from a copy of the WiiUBrew title database
 titles = {}
@@ -42,16 +59,18 @@ for name in NAMES:
     try:
         banana = KNOWN.get(name)
         if not banana:
-            found = json.loads(get("https://gamebanana.com/apiv11/Util/Game/NameMatch?_sName=" + urllib.parse.quote(name)))["_aRecords"]
-            wanted = [plain(name + " (Wii U)"), plain(name)]
+            found = json.loads(get("https://gamebanana.com/apiv11/Util/Game/NameMatch?_sName=" + urllib.parse.quote(ALIAS.get(name, name))))["_aRecords"]
+            search = ALIAS.get(name, name)
+            wanted = [plain(search + " (Wii U)"), plain(search)]
             match = sorted((r for r in found if plain(r["_sName"]) in wanted), key=lambda r: wanted.index(plain(r["_sName"])))
             if not match:
                 print(f"::warning::{name} not found. Closest: {[(r['_sName'], r['_idRow']) for r in found[:4]]}")
                 continue
             banana = match[0]["_idRow"]
         info = json.loads(get(f"https://gamebanana.com/apiv11/Game/{banana}/ProfilePage"))
-        images = info.get("_aPreviewMedia", {}).get("_aImages", [])
-        icon = f'{images[0]["_sBaseUrl"]}/{images[0]["_sFile"]}' if images else info.get("_sIconUrl", "")
+        icon = picture(info)
+        if not icon:
+            print(f"::warning::{name}: no picture, fields were {list(info)}")
     except Exception as e:
         print(f"::warning::{name}: {e}")
         if name not in KNOWN:
